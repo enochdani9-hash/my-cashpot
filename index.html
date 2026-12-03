@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>my Cashpot — Curated Digital Opportunities</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #04060d;
+            --glass-bg: rgba(255, 255, 255, 0.045);
+            --glass-bg-hover: rgba(255, 255, 255, 0.075);
+            --glass-strong: rgba(14, 18, 30, 0.62);
+            --glass-border: rgba(255, 255, 255, 0.11);
+            --glass-border-hover: rgba(255, 255, 255, 0.24);
+            --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-dim: #64748b;
+
+            --gold: #fbbf24;
+            --gold-soft: rgba(251, 191, 36, 0.14);
+            --cyan: #38bdf8;
+            --cyan-soft: rgba(56, 189, 248, 0.14);
+            --purple: #c084fc;
+            --purple-soft: rgba(192, 132, 252, 0.14);
+            --emerald: #34d399;
+            --emerald-soft: rgba(52, 211, 153, 0.14);
+            --rose: #fb7185;
+
+            --radius-xl: 26px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Animated Mesh Gradient Backdrop for Real Glass Refraction */
+        .mesh-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 0%, #0b1124 0%, #04060d 70%);
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(110px);
+            opacity: 0.42;
+            animation: floatOrb 22s ease-in-out infinite alternate;
+        }
+
+        .orb-1 {
+            width: 560px;
+            height: 560px;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.38), transparent 70%);
+            top: -180px;
+            left: -120px;
+        }
+
+        .orb-2 {
+            width: 620px;
+            height: 620px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.32), transparent 70%);
+            top: 120px;
+            right: -180px;
+            animation-delay: -6s;
+        }
+
+        .orb-3 {
+            width: 540px;
+            height: 540px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.28), transparent 70%);
+            bottom: -140px;
+            left: 22%;
+            animation-delay: -12s;
+        }
+
+        .orb-4 {
+            width: 420px;
+            height: 420px;
+            background: radial-gradient(circle, rgba(52, 211, 153, 0.22), transparent 70%);
+            bottom: 18%;
+            right: 12%;
+            animation-delay: -16s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(35px, -25px) scale(1.06); }
+            100% { transform: translate(-25px, 30px) scale(0.96); }
+        }
+
+        /* Subtle Noise/Grid Overlay */
+        .grid-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+            background-size: 64px 64px;
+            mask-image: radial-gradient(ellipse at 50% 20%, black 20%, transparent 80%);
+            -webkit-mask-image: radial-gradient(ellipse at 50% 20%, black 20%, transparent 80%);
+        }
+
+        /* Reusable Glass Surface */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(24px) saturate(160%);
+            -webkit-backdrop-filter: blur(24px) saturate(160%);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-highlight), 0 18px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Sticky Glass Navigation */
+        .navbar-wrap {
+            position: sticky;
+            top: 16px;
+            z-index: 100;
+            max-width: 1120px;
+            margin: 16px auto 0;
+            padding: 0 20px;
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 22px;
+            border-radius: 999px;
+            background: rgba(10, 14, 26, 0.62);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: var(--glass-highlight), 0 12px 32px rgba(0, 0, 0, 0.45);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #ffffff;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 1.15rem;
+            letter-spacing: -0.3px;
+        }
+
+        .logo-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--cyan));
+            box-shadow: 0 0 14px var(--gold);
+        }
+
+        .nav-links {
+            display: none;
+            align-items: center;
+            gap: 26px;
+        }
+
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        .nav-cta {
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #05070e;
+            background: linear-gradient(135deg, #fde68a, #f59e0b);
+            padding: 8px 18px;
+            border-radius: 999px;
+            transition: var(--transition);
+            box-shadow: 0 4px 18px rgba(245, 158, 11, 0.35);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.06);
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 48px 20px 96px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto 44px;
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--gold);
+            background: rgba(251, 191, 36, 0.1);
+            border: 1px solid rgba(251, 191, 36, 0.28);
+            backdrop-filter: blur(12px);
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(2.4rem, 6vw, 4.1rem);
+            font-weight: 800;
+            line-height: 1.06;
+            letter-spacing: -1.5px;
+            margin-bottom: 18px;
+            background: linear-gradient(180deg, #ffffff 30%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #fde68a 0%, #f59e0b 50%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.04rem;
+            color: var(--text-secondary);
+            max-width: 580px;
+            margin: 0 auto 30px;
+            line-height: 1.65;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            color: #05070e;
+            background: linear-gradient(135deg, #fde68a, #f59e0b);
+            box-shadow: 0 10px 30px rgba(245, 158, 11, 0.3);
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 36px rgba(245, 158, 11, 0.42);
+        }
+
+        .btn-glass {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: var(--glass-highlight);
+            transition: var(--transition);
+        }
+
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.28);
+            transform: translateY(-2px);
+        }
+
+        /* Quick-Jump Bento Dock */
+        .bento-dock {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+            gap: 14px;
+            margin-bottom: 34px;
+        }
+
+        .dock-item {
+            text-decoration: none;
+            padding: 18px 16px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            transition: var(--transition);
+        }
+
+        .dock-item:hover {
+            background: var(--glass-bg-hover);
+            border-color: var(--glass-border-hover);
+            transform: translateY(-3px);
+        }
+
+        .dock-kicker {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            opacity: 0.85;
+        }
+
+        .dock-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .dock-sub {
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+        }
+
+        .c-gold { color: var(--gold); }
+        .c-purple { color: var(--purple); }
+        .c-cyan { color: var(--cyan); }
+        .c-emerald { color: var(--emerald); }
+
+        /* Notice Bar */
+        .notice-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 20px;
+            border-radius: var(--radius-md);
+            background: rgba(251, 191, 36, 0.06);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            backdrop-filter: blur(14px);
+            font-size: 0.82rem;
+            color: #fde68a;
+            margin-bottom: 56px;
+        }
+
+        /* Section Headers */
+        .section-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .section-eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            color: var(--cyan);
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+            font-weight: 800;
+            letter-spacing: -0.6px;
+            margin-bottom: 8px;
+        }
+
+        .section-sub {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            max-width: 520px;
+        }
+
+        /* Platform Cards Grid */
+        .platforms-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 22px;
+            margin-bottom: 64px;
+        }
+
+        @media (min-width: 768px) {
+            .platforms-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .platform-card.featured-span {
+                grid-column: span 2;
+                display: grid;
+                grid-template-columns: 1.25fr 1fr;
+                gap: 28px;
+                align-items: center;
+            }
+        }
+
+        .platform-card {
+            border-radius: var(--radius-xl);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .platform-card:hover {
+            background: var(--glass-bg-hover);
+            border-color: var(--glass-border-hover);
+            transform: translateY(-4px);
+            box-shadow: var(--glass-highlight), 0 24px 55px rgba(0, 0, 0, 0.5);
+        }
+
+        .platform-card.featured-span {
+            border-color: rgba(251, 191, 36, 0.3);
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.08), rgba(255, 255, 255, 0.03));
+        }
+
+        .card-badges {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            padding: 5px 12px;
+            border-radius: 999px;
+        }
+
+        .badge-gold { background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(251, 191, 36, 0.3); }
+        .badge-purple { background: var(--purple-soft); color: var(--purple); border: 1px solid rgba(192, 132, 252, 0.3); }
+        .badge-cyan { background: var(--cyan-soft); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.3); }
+        .badge-emerald { background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(52, 211, 153, 0.3); }
+        .badge-glass { background: rgba(255, 255, 255, 0.06); color: var(--text-secondary); border: 1px solid rgba(255, 255, 255, 0.1); }
+
+        .card-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.65rem;
+            font-weight: 800;
+            letter-spacing: -0.4px;
+            margin-bottom: 4px;
+        }
+
+        .card-tagline {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            margin-bottom: 18px;
+            line-height: 1.6;
+        }
+
+        .focus-panel {
+            background: rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            margin-bottom: 18px;
+        }
+
+        .focus-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.66rem;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            color: var(--text-dim);
+            margin-bottom: 3px;
+        }
+
+        .focus-value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .feature-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin-bottom: 22px;
+            font-size: 0.85rem;
+            color: #e2e8f0;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .check-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: rgba(52, 211, 153, 0.14);
+            color: var(--emerald);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.68rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        /* Plasvita Copyable Code Box */
+        .code-copy-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: rgba(56, 189, 248, 0.09);
+            border: 1px dashed rgba(56, 189, 248, 0.4);
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-bottom: 16px;
+        }
+
+        .code-text {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--cyan);
+        }
+
+        .btn-mini-copy {
+            background: rgba(56, 189, 248, 0.18);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #ffffff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 5px 11px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-mini-copy:hover {
+            background: rgba(56, 189, 248, 0.32);
+        }
+
+        /* Card Action Buttons */
+        .card-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            text-decoration: none;
+            padding: 14px 18px;
+            border-radius: 13px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            letter-spacing: 0.2px;
+            transition: var(--transition);
+        }
+
+        .card-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+        }
+
+        .btn-fill-gold { background: linear-gradient(135deg, #fde68a, #f59e0b); color: #05070e; box-shadow: 0 8px 24px rgba(245, 158, 11, 0.25); }
+        .btn-fill-purple { background: linear-gradient(135deg, #d8b4fe, #a855f7); color: #0b0614; box-shadow: 0 8px 24px rgba(168, 85, 247, 0.25); }
+        .btn-fill-cyan { background: linear-gradient(135deg, #7dd3fc, #0ea5e9); color: #04101a; box-shadow: 0 8px 24px rgba(14, 165, 233, 0.25); }
+        .btn-fill-emerald { background: linear-gradient(135deg, #6ee7b7, #10b981); color: #03140e; box-shadow: 0 8px 24px rgba(16, 185, 129, 0.25); }
+
+        /* Comparison Matrix */
+        .compare-wrap {
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            margin-bottom: 64px;
+        }
+
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .compare-table th {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            padding: 18px 22px;
+            background: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .compare-table td {
+            padding: 18px 22px;
+            font-size: 0.88rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            vertical-align: middle;
+        }
+
+        .compare-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .compare-table tbody tr {
+            transition: background 0.2s ease;
+        }
+
+        .compare-table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.035);
+        }
+
+        .table-name {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .table-link {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .table-link:hover {
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        @media (max-width: 720px) {
+            .compare-wrap {
+                overflow-x: auto;
+            }
+            .compare-table {
+                min-width: 600px;
+            }
+        }
+
+        /* Lower Utility Grid: Promo Builder + Community */
+        .utility-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 22px;
+            margin-bottom: 56px;
+        }
+
+        @media (min-width: 768px) {
+            .utility-grid {
+                grid-template-columns: 1.2fr 1fr;
+            }
+        }
+
+        .utility-card {
+            border-radius: var(--radius-xl);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .utility-card h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .utility-card p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .builder-row {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        @media (min-width: 520px) {
+            .builder-row {
+                flex-direction: row;
+            }
+        }
+
+        .glass-input {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            padding: 13px 16px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .glass-input:focus {
+            border-color: var(--gold);
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .btn-generate {
+            background: linear-gradient(135deg, #fde68a, #f59e0b);
+            color: #05070e;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .btn-generate:hover {
+            filter: brightness(1.06);
+            transform: translateY(-1px);
+        }
+
+        .promo-output {
+            display: none;
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: rgba(52, 211, 153, 0.1);
+            border: 1px solid rgba(52, 211, 153, 0.3);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: #6ee7b7;
+            word-break: break-all;
+        }
+
+        /* Community Buttons */
+        .comm-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .btn-social {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.88rem;
+            color: #ffffff;
+            transition: var(--transition);
+            backdrop-filter: blur(12px);
+        }
+
+        .btn-social:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-tg {
+            background: rgba(0, 136, 204, 0.22);
+            border: 1px solid rgba(0, 136, 204, 0.48);
+        }
+
+        .btn-tg:hover {
+            background: rgba(0, 136, 204, 0.36);
+        }
+
+        .btn-wa {
+            background: rgba(37, 211, 102, 0.2);
+            border: 1px solid rgba(37, 211, 102, 0.45);
+        }
+
+        .btn-wa:hover {
+            background: rgba(37, 211, 102, 0.34);
+        }
+
+        .comm-note {
+            margin-top: 14px;
+            font-size: 0.76rem;
+            color: var(--text-dim);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-dim);
+            font-size: 0.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .footer strong {
+            color: var(--text-secondary);
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Ambient Frosted Glass Backdrop -->
+    <div class="mesh-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+    </div>
+    <div class="grid-overlay"></div>
+
+    <!-- Sticky Glass Navbar -->
+    <div class="navbar-wrap">
+        <nav class="navbar">
+            <a href="#" class="logo">
+                <span class="logo-dot"></span>
+                my Cashpot
+            </a>
+            <div class="nav-links">
+                <a href="#platforms">Platforms</a>
+                <a href="#compare">Comparison</a>
+                <a href="#builder">Link Builder</a>
+                <a href="#community">Community</a>
+            </div>
+            <a href="#platforms" class="nav-cta">Explore Hub</a>
+        </nav>
+    </div>
+
+    <main class="container">
+        <!-- Hero -->
+        <header class="hero">
+            <div class="hero-pill">✦ Curated Opportunities Hub</div>
+            <h1>Five Platforms.<br><span>One Clean Hub.</span></h1>
+            <p>Review each digital and income platform side by side, check its focus and registration code, and jump straight to the official sign-up links.</p>
+            <div class="hero-actions">
+                <a href="#platforms" class="btn-primary">Explore All 5 Platforms ↓</a>
+                <a href="#compare" class="btn-glass">Quick Comparison</a>
+            </div>
+        </header>
+
+        <!-- Quick-Jump Glass Dock -->
+        <section class="bento-dock" aria-label="Quick navigation">
+            <a href="#mode" class="dock-item glass">
+                <span class="dock-kicker c-gold">01 • Data</span>
+                <span class="dock-name">Mode Data</span>
+                <span class="dock-sub">Data & Referrals</span>
+            </a>
+            <a href="#myagent" class="dock-item glass">
+                <span class="dock-kicker c-purple">02 • AI Agent</span>
+                <span class="dock-name">My Agent Studio</span>
+                <span class="dock-sub">AI Plans & Payouts</span>
+            </a>
+            <a href="#plasvita" class="dock-item glass">
+                <span class="dock-kicker c-cyan">03 • Plastics</span>
+                <span class="dock-name">Plasvita</span>
+                <span class="dock-sub">Code: PV170174</span>
+            </a>
+            <a href="#firstfinance" class="dock-item glass">
+                <span class="dock-kicker c-emerald">04 • Assets</span>
+                <span class="dock-name">1st Finance</span>
+                <span class="dock-sub">Multi-Asset Portal</span>
+            </a>
+            <a href="#hypercodex" class="dock-item glass">
+                <span class="dock-kicker c-gold">05 • Web3 / AI</span>
+                <span class="dock-name">HyperCodex</span>
+                <span class="dock-sub">AI & Yield Plans</span>
+            </a>
+        </section>
+
+        <!-- Risk Notice -->
+        <div class="notice-bar">
+            <span>⚠️</span>
+            <span><strong>Note:</strong> Online earning, AI yield, and digital asset platforms involve risk and changing terms. Always review each site's rules before committing funds.</span>
+        </div>
+
+        <!-- Platforms Section -->
+        <section id="platforms">
+            <div class="section-header">
+                <span class="section-eyebrow">Featured Lineup</span>
+                <h2 class="section-title">my Cashpot Platforms</h2>
+                <p class="section-sub">Concise overview, core focus, and direct access link for every platform in the directory.</p>
+            </div>
+
+            <div class="platforms-grid">
+                <!-- 1. Mode Data (Featured Wide Glass Card) -->
+                <article class="platform-card glass featured-span" id="mode">
+                    <div>
+                        <div class="card-badges">
+                            <span class="badge badge-gold">★ Featured • Data & Rewards</span>
+                            <span class="badge badge-glass">Referral Access</span>
+                        </div>
+                        <h3 class="card-title">Mode Data</h3>
+                        <div class="card-tagline c-gold">Data Monetization & Referrals</div>
+                        <p class="card-desc">
+                            Mode focuses on monetizing consented data and digital activity across its ecosystem, pairing user participation with direct referral invite tracking.
+                        </p>
+                        <ul class="feature-list">
+                            <li><span class="check-dot">✓</span> Centered on consented data & app rewards</li>
+                            <li><span class="check-dot">✓</span> Built-in referral tracking link</li>
+                            <li><span class="check-dot">✓</span> Instant onboarding via official portal</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="focus-panel">
+                            <div class="focus-label">Platform Focus</div>
+                            <div class="focus-value">Consented Data & App Ecosystem</div>
+                        </div>
+                        <a href="https://data.mode.inc/referrals?ref=UcopnrFAz849H1Ht" target="_blank" rel="noopener noreferrer" class="card-btn btn-fill-gold">
+                            Open Mode Data Link →
+                        </a>
+                    </div>
+                </article>
+
+                <!-- 2. My Agent Studio -->
+                <article class="platform-card glass" id="myagent">
+                    <div>
+                        <div class="card-badges">
+                            <span class="badge badge-purple">AI Investment</span>
+                            <span class="badge badge-glass">Scheduled Payouts</span>
+                        </div>
+                        <h3 class="card-title">My Agent Studio</h3>
+                        <div class="card-tagline c-purple">AI Plans & Member Referrals</div>
+                        <div class="focus-panel">
+                            <div class="focus-label">Platform Focus</div>
+                            <div class="focus-value">AI-Themed Payout Plans</div>
+                        </div>
+                        <p class="card-desc">
+                            My Agent Studio structures earning opportunities around AI-driven plans with scheduled payouts and team referral incentives.
+                        </p>
+                        <ul class="feature-list">
+                            <li><span class="check-dot">✓</span> Structured AI plan portfolio</li>
+                            <li><span class="check-dot">✓</span> Direct referral onboarding link</li>
+                            <li><span class="check-dot">✓</span> Review plan terms before participating</li>
+                        </ul>
+                    </div>
+                    <a href="https://invest.my-agent.studio/r/DWECJT92" target="_blank" rel="noopener noreferrer" class="card-btn btn-fill-purple">
+                        Open My Agent Studio →
+                    </a>
+                </article>
+
+                <!-- 3. Plasvita -->
+                <article class="platform-card glass" id="plasvita">
+                    <div>
+                        <div class="card-badges">
+                            <span class="badge badge-cyan">Plastics & Recycling</span>
+                            <span class="badge badge-glass">Invite Code</span>
+                        </div>
+                        <h3 class="card-title">Plasvita</h3>
+                        <div class="card-tagline c-cyan">Recycling & HDPE Materials Focus</div>
+                        <div class="focus-panel">
+                            <div class="focus-label">Platform Focus</div>
+                            <div class="focus-value">Plastics & Raw Material Initiatives</div>
+                        </div>
+                        <p class="card-desc">
+                            Plasvita highlights plastic recycling, raw materials, and HDPE-related initiatives with a dedicated registration invite code.
+                        </p>
+                        <div class="code-copy-box">
+                            <span class="code-text">CODE: PV170174</span>
+                            <button type="button" class="btn-mini-copy" id="copyPlasvitaBtn" onclick="copyCode('PV170174', this)">Copy Code</button>
+                        </div>
+                    </div>
+                    <a href="https://plasvita.com" target="_blank" rel="noopener noreferrer" class="card-btn btn-fill-cyan">
+                        Visit Plasvita (PV170174) →
+                    </a>
+                </article>
+
+                <!-- 4. 1st Finance -->
+                <article class="platform-card glass" id="firstfinance">
+                    <div>
+                        <div class="card-badges">
+                            <span class="badge badge-emerald">Wealth & Assets</span>
+                            <span class="badge badge-glass">Referral Sign-Up</span>
+                        </div>
+                        <h3 class="card-title">1st Finance</h3>
+                        <div class="card-tagline c-emerald">Multi-Asset Strategy & Advisory</div>
+                        <div class="focus-panel">
+                            <div class="focus-label">Platform Focus</div>
+                            <div class="focus-value">Diversified Asset Portfolio Portal</div>
+                        </div>
+                        <p class="card-desc">
+                            1st Finance highlights diversified asset strategies, portfolio dashboards, and advisory structures across digital and alternative assets.
+                        </p>
+                        <ul class="feature-list">
+                            <li><span class="check-dot">✓</span> Multi-asset strategy overview</li>
+                            <li><span class="check-dot">✓</span> Direct referral sign-up flow</li>
+                            <li><span class="check-dot">✓</span> Review disclosures & eligibility</li>
+                        </ul>
+                    </div>
+                    <a href="https://1st.finance/signup?ref=KNR72EL" target="_blank" rel="noopener noreferrer" class="card-btn btn-fill-emerald">
+                        Sign Up on 1st Finance →
+                    </a>
+                </article>
+
+                <!-- 5. HyperCodex -->
+                <article class="platform-card glass" id="hypercodex">
+                    <div>
+                        <div class="card-badges">
+                            <span class="badge badge-gold">Web3 & AI</span>
+                            <span class="badge badge-glass">Multi-Tier Rewards</span>
+                        </div>
+                        <h3 class="card-title">HyperCodex</h3>
+                        <div class="card-tagline c-gold">AI Ecosystem & Yield Plans</div>
+                        <div class="focus-panel">
+                            <div class="focus-label">Platform Focus</div>
+                            <div class="focus-value">AI & Crypto Yield Dashboard</div>
+                        </div>
+                        <p class="card-desc">
+                            HyperCodex presents an AI and Web3-styled dashboard featuring scheduled yield plans, reinvestment options, and multi-tier referral bonuses.
+                        </p>
+                        <ul class="feature-list">
+                            <li><span class="check-dot">✓</span> AI & Web3 dashboard experience</li>
+                            <li><span class="check-dot">✓</span> Direct sign-up link ready below</li>
+                            <li><span class="check-dot">✓</span> Evaluate risk carefully on yield plans</li>
+                        </ul>
+                    </div>
+                    <a href="https://user.hypercodex.io/auth/sign-up/115774768" target="_blank" rel="noopener noreferrer" class="card-btn btn-fill-gold">
+                        Sign Up on HyperCodex →
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <!-- Comparison Section -->
+        <section id="compare">
+            <div class="section-header">
+                <span class="section-eyebrow">Side-by-Side</span>
+                <h2 class="section-title">Quick Comparison</h2>
+                <p class="section-sub">Compare each platform's category, entry method, and core focus at a glance.</p>
+            </div>
+
+            <div class="compare-wrap glass">
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th>Platform</th>
+                            <th>Category</th>
+                            <th>Access / Code</th>
+                            <th>Overview</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="table-name c-gold">Mode Data</td>
+                            <td>Data & Rewards</td>
+                            <td>Referral Link</td>
+                            <td style="color: var(--text-secondary);">Consented data & digital activity rewards.</td>
+                            <td><a class="table-link" href="https://data.mode.inc/referrals?ref=UcopnrFAz849H1Ht" target="_blank" rel="noopener noreferrer">Open →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="table-name c-purple">My Agent Studio</td>
+                            <td>AI Plans</td>
+                            <td>Invite Link</td>
+                            <td style="color: var(--text-secondary);">AI-themed plans with scheduled payouts.</td>
+                            <td><a class="table-link" href="https://invest.my-agent.studio/r/DWECJT92" target="_blank" rel="noopener noreferrer">Open →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="table-name c-cyan">Plasvita</td>
+                            <td>Plastics & HDPE</td>
+                            <td><span style="font-family:'JetBrains Mono',monospace; color:var(--cyan);">PV170174</span></td>
+                            <td style="color: var(--text-secondary);">Recycling & raw material initiatives.</td>
+                            <td><a class="table-link" href="https://plasvita.com" target="_blank" rel="noopener noreferrer">Open →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="table-name c-emerald">1st Finance</td>
+                            <td>Asset Advisory</td>
+                            <td>Referral Link</td>
+                            <td style="color: var(--text-secondary);">Multi-asset portfolio & advisory portal.</td>
+                            <td><a class="table-link" href="https://1st.finance/signup?ref=KNR72EL" target="_blank" rel="noopener noreferrer">Open →</a></td>
+                        </tr>
+                        <tr>
+                            <td class="table-name c-gold">HyperCodex</td>
+                            <td>Web3 & AI</td>
+                            <td>Sign-Up Link</td>
+                            <td style="color: var(--text-secondary);">AI/crypto yield plans & referral tiers.</td>
+                            <td><a class="table-link" href="https://user.hypercodex.io/auth/sign-up/115774768" target="_blank" rel="noopener noreferrer">Open →</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Utility Grid: Promo Link Builder & Community -->
+        <section class="utility-grid">
+            <div class="utility-card glass" id="builder">
+                <div>
+                    <h3>Promo Link Builder</h3>
+                    <p>Create a shareable version of this hub with your own custom referral tag attached.</p>
+                </div>
+                <div>
+                    <div class="builder-row">
+                        <input type="text" id="promoTag" class="glass-input" placeholder="Enter your tag (e.g. vip)">
+                        <button type="button" class="btn-generate" onclick="generatePromoLink()">Create & Copy</button>
+                    </div>
+                    <div id="promoOutput" class="promo-output"></div>
+                </div>
+            </div>
+
+            <div class="utility-card glass" id="community">
+                <div>
+                    <h3>Community & Support</h3>
+                    <p>Connect directly via Telegram or WhatsApp for updates and onboarding help.</p>
+                </div>
+                <div>
+                    <div class="comm-buttons">
+                        <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="btn-social btn-tg" id="tgLink">
+                            Telegram
+                        </a>
+                        <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn-social btn-wa" id="waLink">
+                            WhatsApp
+                        </a>
+                    </div>
+                    <div class="comm-note">Direct channel links ready to update whenever your handles are set.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <strong>my Cashpot</strong>
+            <span>Curated Digital Opportunities Directory</span>
+        </footer>
+    </main>
+
+    <script>
+        function copyCode(code, btnEl) {
+            navigator.clipboard.writeText(code).then(() => {
+                const orig = btnEl.textContent;
+                btnEl.textContent = 'Copied ✓';
+                setTimeout(() => { btnEl.textContent = orig; }, 1800);
+            }).catch(() => {
+                btnEl.textContent = code;
+            });
+        }
+
+        function generatePromoLink() {
+            const tag = document.getElementById('promoTag').value.trim();
+            const base = window.location.origin + window.location.pathname;
+            const fullUrl = tag ? `${base}?ref=${encodeURIComponent(tag)}` : base;
+            const out = document.getElementById('promoOutput');
+
+            navigator.clipboard.writeText(fullUrl).then(() => {
+                out.style.display = 'block';
+                out.innerHTML = `<strong>✓ Copied:</strong> ${fullUrl}`;
+            }).catch(() => {
+                out.style.display = 'block';
+                out.innerHTML = `<strong>Link:</strong> ${fullUrl}`;
+            });
+        }
+    </script>
+</body>
+</html>
