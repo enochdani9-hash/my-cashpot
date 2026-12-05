@@ -86,7 +86,7 @@ MANIFEST_DATA = {
     ],
 }
 
-SW_JS = """const CACHE_NAME = 'my-cashpot-v5';
+SW_JS = """const CACHE_NAME = 'my-cashpot-v6';
 const ASSETS_TO_CACHE = ['/', '/manifest.json', '/icon-192.png', '/apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
@@ -1102,7 +1102,7 @@ HTML_CONTENT = """<!DOCTYPE html>
 
         <section class="bento-dock" aria-label="Quick navigation">
             <a href="#mode" class="dock-item glass">
-                <span class="dock-kicker c-gold">01 • Min $10+</span>
+                <span class="dock-kicker c-gold">01 • Free</span>
                 <span class="dock-name">Mode Data</span>
                 <span class="dock-sub">Data & Referrals</span>
             </a>
@@ -1142,7 +1142,7 @@ HTML_CONTENT = """<!DOCTYPE html>
             <div class="section-header">
                 <span class="section-eyebrow">Featured Lineup</span>
                 <h2 class="section-title">my Cashpot Platforms</h2>
-                <p class="section-sub">Overview, minimum deposit, and direct access link for every platform.</p>
+                <p class="section-sub">Overview, entry details, and direct access link for every platform.</p>
             </div>
 
             <div class="platforms-grid">
@@ -1151,21 +1151,21 @@ HTML_CONTENT = """<!DOCTYPE html>
                     <div>
                         <div class="card-badges">
                             <span class="badge badge-gold">★ Featured • Data & Rewards</span>
-                            <span class="badge badge-glass">Min Deposit: $10+</span>
+                            <span class="badge badge-emerald">Free to Join</span>
                         </div>
                         <h3 class="card-title">Mode Data</h3>
                         <div class="card-tagline c-gold">Data Monetization & Referrals</div>
                         <p class="card-desc">Mode focuses on monetizing consented data and digital activity across its ecosystem, pairing participation with direct referral invite tracking.</p>
                         <ul class="feature-list">
-                            <li><span class="check-dot">✓</span> Minimum deposit: <strong>$10 and up</strong></li>
+                            <li><span class="check-dot">✓</span> Entry: <strong>Free</strong></li>
                             <li><span class="check-dot">✓</span> Centered on consented data & app rewards</li>
                             <li><span class="check-dot">✓</span> Instant onboarding via official portal</li>
                         </ul>
                     </div>
                     <div>
                         <div class="focus-panel">
-                            <div class="focus-label">Minimum Deposit</div>
-                            <div class="focus-value">$10 and up</div>
+                            <div class="focus-label">Entry Cost</div>
+                            <div class="focus-value" style="color: var(--emerald);">Free</div>
                         </div>
                         <a id="link-mode" href="https://data.mode.inc/referrals?ref=UcopnrFAz849H1Ht" target="_blank" rel="noopener noreferrer" class="card-btn btn-fill-gold">Open Mode Data Link →</a>
                     </div>
@@ -1182,11 +1182,11 @@ HTML_CONTENT = """<!DOCTYPE html>
                         <div class="card-tagline c-purple">AI Plans & Member Referrals</div>
                         <div class="focus-panel">
                             <div class="focus-label">Minimum Deposit</div>
-                            <div class="focus-value">$50 and up</div>
+                            <div class="focus-value">$50 and above</div>
                         </div>
                         <p class="card-desc">My Agent Studio structures earning opportunities around AI-driven plans with scheduled payouts and team referral incentives.</p>
                         <ul class="feature-list">
-                            <li><span class="check-dot">✓</span> Minimum deposit: <strong>$50 and up</strong></li>
+                            <li><span class="check-dot">✓</span> Minimum deposit: <strong>$50 and above</strong></li>
                             <li><span class="check-dot">✓</span> Structured AI plan portfolio</li>
                             <li><span class="check-dot">✓</span> Direct referral onboarding link</li>
                         </ul>
@@ -1227,11 +1227,11 @@ HTML_CONTENT = """<!DOCTYPE html>
                         <div class="card-tagline c-emerald">Sustainable Online Products & Services</div>
                         <div class="focus-panel">
                             <div class="focus-label">Minimum Deposit</div>
-                            <div class="focus-value">$100 and up • 1–2.5% Daily</div>
+                            <div class="focus-value">$100 and above • 1–2.5% Daily</div>
                         </div>
                         <p class="card-desc">Built on long-term capacity, real products, and services online. Earn passive income of 1–2.5% daily — a new long-term sustainable way to make money.</p>
                         <ul class="feature-list">
-                            <li><span class="check-dot">✓</span> Minimum deposit: <strong>$100 and up</strong></li>
+                            <li><span class="check-dot">✓</span> Minimum deposit: <strong>$100 and above</strong></li>
                             <li><span class="check-dot">✓</span> Earn 1–2.5% daily passive income</li>
                             <li><span class="check-dot">✓</span> Built on real online products & services</li>
                         </ul>
@@ -1250,11 +1250,11 @@ HTML_CONTENT = """<!DOCTYPE html>
                         <div class="card-tagline c-gold">AI Ecosystem & Yield Plans</div>
                         <div class="focus-panel">
                             <div class="focus-label">Minimum Deposit</div>
-                            <div class="focus-value">$10 and up</div>
+                            <div class="focus-value">$10 and above</div>
                         </div>
                         <p class="card-desc">HyperCodex presents an AI and Web3-styled dashboard featuring scheduled yield plans, reinvestment options, and multi-tier referral bonuses.</p>
                         <ul class="feature-list">
-                            <li><span class="check-dot">✓</span> Minimum deposit: <strong>$10 and up</strong></li>
+                            <li><span class="check-dot">✓</span> Minimum deposit: <strong>$10 and above</strong></li>
                             <li><span class="check-dot">✓</span> AI & Web3 dashboard experience</li>
                             <li><span class="check-dot">✓</span> Direct sign-up link ready below</li>
                         </ul>
